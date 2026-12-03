@@ -1,0 +1,566 @@
+:root {
+  --cell-bg: var(--color-bg-canvas);
+  --cell-reach: #dcf3e6;
+  --banner-height: 102px;
+}
+
+/* 화면은 뷰포트 높이를 채우고, 하단은 배너 높이만큼 비워 둔다 */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 48px);
+  /* 상태바(시간·배터리)와 우측 상단 닫기(X) 버튼 아래부터 시작한다. 닫기 버튼은 top+5px에서
+     약 34px 높이라, 안전 영역 위쪽 + 56px(= #root 24px + 32px)에서 콘텐츠가 시작된다. */
+  padding-top: calc(var(--safe-top, env(safe-area-inset-top, 0px)) + var(--space-6));
+  /* 이 화면에는 이모지가 없다. 전역 폰트 스택 맨 앞의 Tossface가 숫자 글리프까지 가져가
+     숫자가 흐리고 벌어져 보이므로 시스템 글꼴로 지정한다. 이모지를 넣게 되면 .tf를 쓴다. */
+  font-family: -apple-system, system-ui, "Malgun Gothic", sans-serif;
+}
+
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ---------- 공통 버튼 ---------- */
+.btn {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-3) var(--space-4);
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-subtitle);
+}
+
+.btn:active {
+  transform: scale(0.97);
+  transition: transform 0.1s ease;
+}
+
+.btn-primary {
+  color: var(--color-text-inverse);
+  background-color: var(--brand-primary);
+}
+
+.btn-secondary {
+  color: var(--color-text-default);
+  background-color: var(--color-bg-canvas);
+}
+
+/* ---------- 메인 ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0 0;
+  text-align: center;
+}
+
+.gem-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.logo-mark {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border-radius: 18px;
+}
+
+.tiers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.page-title {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+}
+
+.page-subtitle {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+.how-to {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
+  border-radius: 16px;
+  color: var(--color-text-default);
+  background: var(--color-bg-canvas);
+  font-size: var(--font-size-body-small);
+  line-height: 1.5;
+}
+
+/* 최고 기록 */
+.record {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.record-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 16px;
+  background: var(--color-bg-canvas);
+}
+
+.record-item dt {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-caption);
+}
+
+.record-item dd {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+}
+
+/* 시작하기 / 이어하기·새로 시작: 화면 아래쪽에 모아 두고, 내용이 길어도 배너 바로 위에 항상 보이게 고정한다 */
+.main-actions {
+  position: sticky;
+  bottom: calc(var(--banner-height) + var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  background: var(--color-bg);
+}
+
+/* ---------- 인게임 ---------- */
+.game-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.game-header .sound-toggle {
+  align-self: center;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.stat-end {
+  align-items: flex-end;
+}
+
+.stat-label {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-caption);
+}
+
+.stat-value {
+  color: var(--color-text-strong);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+}
+
+.stat-sub {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-body);
+}
+
+.progress {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-bg-canvas);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--brand-primary);
+  transition: width 0.25s ease;
+}
+
+.game-message {
+  min-height: 24px;
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-body-small);
+  text-align: center;
+}
+
+/* 360px 폭에서도 칸이 44px 이상이 되도록 좌우 여백(12px)만큼 보드를 넓힌다 */
+.board-wrap {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  margin: 0 calc(-1 * var(--space-3));
+}
+
+.board {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  touch-action: manipulation;
+}
+
+.cell {
+  cursor: pointer;
+  outline: none;
+}
+
+.cell:focus-visible .cell-bg {
+  stroke: var(--brand-primary);
+  stroke-width: 2;
+}
+
+.cell-bg {
+  fill: var(--cell-bg);
+  stroke: transparent;
+  stroke-width: 3;
+}
+
+.cell-reach {
+  fill: var(--cell-reach);
+}
+
+.cell-dot {
+  fill: var(--color-success);
+  opacity: 0.55;
+}
+
+.cell-selected {
+  stroke: var(--brand-primary);
+  stroke-width: 3;
+}
+
+/* ---------- 보석 애니메이션 ----------
+   시간은 GameScreen.tsx의 STEP_MS·CONVERGE_MS·BURST_MS·FLOAT_MS·SPAWN_STAGGER_MS와 같게 둔다 */
+
+/* 옮기는 보석: 한 칸에 70ms */
+.moving-gem {
+  pointer-events: none;
+  transition: transform 70ms linear;
+}
+
+/* 합성 1단계: 같은 보석 덩어리가 도착 칸으로 모인다(260ms) */
+.merge-out {
+  animation: merge-out 260ms ease-in both;
+}
+
+@keyframes merge-out {
+  to {
+    opacity: 0.15;
+    transform: translate(var(--dx), var(--dy)) scale(0.3);
+  }
+}
+
+/* 도착 칸의 보석은 모이는 동안 부풀어 오른다 */
+.gem-charge {
+  animation: gem-charge 260ms ease-in both;
+}
+
+@keyframes gem-charge {
+  50% {
+    transform: scale(1.22);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+/* 합성 2단계: 한 단계 위 보석이 커졌다 자리잡고, 고리와 반짝임이 퍼진다(340ms) */
+.gem-pop {
+  animation: gem-pop 340ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+@keyframes gem-pop {
+  from {
+    opacity: 0.3;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.burst-ring {
+  animation: burst-ring 340ms ease-out both;
+}
+
+@keyframes burst-ring {
+  from {
+    opacity: 0.95;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.burst-particle {
+  animation: burst-particle 340ms ease-out both;
+}
+
+@keyframes burst-particle {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.2);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.3);
+  }
+}
+
+/* 합쳐서 얻은 점수가 떠올랐다 사라진다(900ms) */
+.float-text {
+  fill: var(--color-text-strong);
+  stroke: var(--color-bg);
+  stroke-width: 4px;
+  paint-order: stroke;
+  font-weight: 700;
+  animation: float-up 900ms ease-out both;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+/* 새 보석: 하나씩(80ms 간격) 튀어 오르며 나타나고 고리가 퍼진다 */
+.gem-spawn {
+  animation: gem-spawn 380ms cubic-bezier(0.2, 1.6, 0.4, 1) var(--delay, 0ms) both;
+}
+
+@keyframes gem-spawn {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.spawn-ring {
+  animation: spawn-ring 420ms ease-out var(--delay, 0ms) both;
+}
+
+@keyframes spawn-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving-gem {
+    transition: none;
+  }
+
+  .merge-out,
+  .gem-charge,
+  .gem-pop,
+  .burst-ring,
+  .burst-particle,
+  .float-text,
+  .gem-spawn,
+  .spawn-ring {
+    animation: none;
+  }
+}
+
+.legend-caption {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-caption);
+}
+
+.game-actions {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* 클리어·게임 오버: 보드 영역 위에만 얹는다(배너는 가리지 않는다) */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  border-radius: 16px;
+  background: var(--dim);
+}
+
+.overlay-card {
+  display: flex;
+  width: 100%;
+  max-width: 320px;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: 20px;
+  background: var(--color-bg);
+  text-align: center;
+}
+
+.overlay-title {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+}
+
+.overlay-body {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-body);
+}
+
+/* ---------- 하단 배너 ---------- */
+/* 고정형: width 100%, height 102px 권장. 보드·버튼과 붙지 않도록 위쪽 여백을 둔다 */
+.banner-ad {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--banner-height);
+  margin: 0 auto;
+  max-width: 480px;
+  padding-bottom: var(--safe-bottom, env(safe-area-inset-bottom, 0px));
+  box-sizing: content-box;
+}
+
+/* 배너가 있으면 콘텐츠가 배너 뒤로 들어가지 않게 높이 + 간격만큼 비운다 */
+.app:has(.banner-ad) {
+  padding-bottom: calc(var(--banner-height) + var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + var(--space-5));
+}
+
+/* ---------- 소리 켜기/끄기 ---------- */
+.sound-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 12px;
+  color: var(--color-text-default);
+  background: var(--color-bg-canvas);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-subtitle);
+  white-space: nowrap;
+}
+
+.sound-toggle[aria-pressed="false"] {
+  color: var(--color-text-subtle);
+}
+
+.sound-toggle:active {
+  transform: scale(0.97);
+}
+
+.main-tools {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ---------- 종료·나가기 확인 창 ---------- */
+/* 광고 배너는 가리지 않도록 배너 높이만큼 아래를 비운다(배너가 없으면 화면 전체) */
+.dialog-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: var(--dim);
+}
+
+.app:has(.banner-ad) .dialog-dim {
+  bottom: calc(var(--banner-height) + var(--safe-bottom, env(safe-area-inset-bottom, 0px)));
+}
+
+.dialog {
+  display: flex;
+  width: 100%;
+  max-width: 320px;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: 20px;
+  background: var(--color-bg);
+  text-align: center;
+}
+
+.dialog-title {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+}
+
+.dialog-body {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
